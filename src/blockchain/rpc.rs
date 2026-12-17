@@ -182,8 +182,8 @@ impl NumbatProxy {
         }
     }
 
-    // get_account_edst_tokens retrieves an all dcdt token of an account from the network
-    pub async fn get_account_edst_tokens(
+    // get_account_dcdt_tokens retrieves an all dcdt token of an account from the network
+    pub async fn get_account_dcdt_tokens(
         &self,
         address: &Address,
     ) -> Result<HashMap<String, DcdtBalance>> {

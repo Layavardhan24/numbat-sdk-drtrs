@@ -56,11 +56,11 @@ async fn request_transaction_cost() {
         nonce: 1,
         value: "50".to_string(),
         receiver: Address::from_bech32_string(
-            "drt1rh5ws22jxm9pe7dtvhfy6j3uttuupkepfdrtwtmslms5fydtrh5sx3xr8r",
+            "drt1rh5ws22jxm9pe7dtvhfy6j3uttuupkepferdwtmslms5fydtrh5smd3qya",
         )
         .unwrap(),
         sender: Address::from_bech32_string(
-            "drt1rh5ws22jxm9pe7dtvhfy6j3uttuupkepferdwtmslms5fydtrh5sx3xr8r",
+            "drt1rh5ws22jxm9pe7dtvhfy6j3uttuupkepferdwtmslms5fydtrh5smd3qya",
         )
         .unwrap(),
         data: Some(base64::encode("hello")),
@@ -85,7 +85,7 @@ async fn request_transaction_cost() {
 #[tokio::test]
 async fn get_account() {
     let addr = Address::from_bech32_string(
-        "drt1qqqqqqqqqqqqqpgqfzydqmdw7m2vazsp6u5p95yxz76t2p9rd8ss0zp9ts",
+        "drt1qqqqqqqqqqqqqpgqfzydqmdw7m2vazsp6u5p95yxz76t2p9rd8ssj7kxgw",
     )
     .unwrap();
 
@@ -136,7 +136,7 @@ async fn get_default_transaction_arguments() {
     let blockchain = NumbatProxy::new(DEVNET_GATEWAY.to_string());
     let network_config = blockchain.get_network_config().await.unwrap();
     let addr = Address::from_bech32_string(
-        "drt1qqqqqqqqqqqqqpgqfzydqmdw7m2vazsp6u5p95yxz76t2p9rd8ss0zp9ts",
+        "drt1qqqqqqqqqqqqqpgqfzydqmdw7m2vazsp6u5p95yxz76t2p9rd8ssj7kxgw",
     )
     .unwrap();
 
@@ -240,7 +240,7 @@ async fn execute_vmquery() {
     let blockchain = NumbatProxy::new(DEVNET_GATEWAY.to_string());
     let req = VmValueRequest {
         sc_address: Address::from_bech32_string(
-            "drt1qqqqqqqqqqqqqpgqhn3ae8dpc957t7jadn7kywtg503dy7pnj9ts3umqxx",
+            "drt1qqqqqqqqqqqqqpgqhn3ae8dpc957t7jadn7kywtg503dy7pnj9tsvqvr9c",
         )
         .unwrap(),
         func_name: "get".to_string(),
@@ -255,7 +255,7 @@ async fn execute_vmquery() {
 #[tokio::test]
 async fn decode_address() {
     let addr = Address::from_bech32_string(
-        "drt1qqqqqqqqqqqqqpgqyfjjn43spw7teklwtpz4x5waygq2mluyj9ts0mdwn6",
+        "drt1qqqqqqqqqqqqqpgqyfjjn43spw7teklwtpz4x5waygq2mluyj9tsj86dsy",
     )
     .unwrap();
     let encode = hex::encode(addr.to_bytes());
@@ -265,12 +265,12 @@ async fn decode_address() {
 #[tokio::test]
 async fn get_dcdt_tokens() {
     let addr = Address::from_bech32_string(
-        "drt1e7zw7v7ykt37tdpxn4ckfqgw8q800pfw0wvdp46jnsj059gxcv2sfuy3h8",
+        "drt1e7zw7v7ykt37tdpxn4ckfqgw8q800pfw0wvdp46jnsj059gxcv2s5qnj5e",
     )
     .unwrap();
 
     let blockchain = NumbatProxy::new(DEVNET_GATEWAY.to_string());
-    let balances = blockchain.get_account_edst_tokens(&addr).await.unwrap();
+    let balances = blockchain.get_account_dcdt_tokens(&addr).await.unwrap();
 
     println!("{:?}", balances);
 }
